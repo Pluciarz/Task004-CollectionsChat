@@ -1,0 +1,22 @@
+<div class="active-users">
+    <h4>Aktywni użytkownicy</h4>
+    @if (users.Count == 0)
+    {
+        <div class="text-muted">Brak połączonych użytkowników.</div>
+    }
+    else
+    {
+        <ul class="list-group">
+            @foreach (var user in users)
+            {
+                <li class="list-group-item d-flex align-items-center @(user.IsMuted ? "muted" : string.Empty)">
+                    <span><span class="status-dot"></span>@user.Name</span>
+                    @if (user.IsMuted)
+                    {
+                        <span class="badge bg-secondary ms-2">Wyciszony</span>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>

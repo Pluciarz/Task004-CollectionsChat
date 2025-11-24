@@ -1,0 +1,14 @@
+﻿@using CollectionsChat.Client.Components
+@inherits LayoutComponentBase
+
+<div class="top-bar d-flex justify-content-between align-items-center mb-3 px-2">
+    <h4 class="m-0">CollectionsChat</h4>
+    <span class="active-user-info badge bg-primary">@userName</span>
+</div>
+
+<main class="p-4">
+    <NotificationContainer />
+    <article class="content px-2">
+        @Body
+    </article>
+</main>

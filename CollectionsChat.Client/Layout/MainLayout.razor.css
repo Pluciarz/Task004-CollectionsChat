@@ -1,0 +1,10 @@
+.top-bar {
+    background: #f5f7fb;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+}
+
+.active-user-info {
+    font-size: 14px;
+}

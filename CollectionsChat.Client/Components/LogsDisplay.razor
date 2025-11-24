@@ -1,0 +1,14 @@
+<div class="logs-container log-window" @ref="logsRef">
+    <h5>Logi</h5>
+    @if (logs.Count == 0)
+    {
+        <div class="text-muted">Brak zdarzeń.</div>
+    }
+    else
+    {
+        @foreach (var log in logs)
+        {
+            <div class="log-entry" data-severity="@log.Severity.ToString().ToLower()"><strong>[@log.Timestamp.ToString("HH:mm:ss")]</strong> <span>@log.Message</span></div>
+        }
+    }
+</div>

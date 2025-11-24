@@ -1,0 +1,9 @@
+<div class="notification-container">
+    @foreach (var notification in notifications)
+    {
+        <div class="toast-item @($"toast-{notification.Severity}")">
+            <strong>@notification.Title</strong>
+            <div>@notification.Content</div>
+        </div>
+    }
+</div>

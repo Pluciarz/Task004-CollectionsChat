@@ -1,0 +1,26 @@
+<div class="message-list" @ref="messageListRef">
+    @if (messages.Count == 0)
+    {
+        <div class="text-muted">Brak wiadomości. Napisz coś, aby rozpocząć rozmowę.</div>
+    }
+
+    else
+    {
+        @foreach (var message in messages.OrderBy(m => m.Timestamp))
+        {
+            <div class="message-card">
+                <div class="message-header">
+                    <strong>@message.AuthorName</strong>
+                    <span class="timestamp">@message.Timestamp.ToLocalTime().ToString("HH:mm:ss")</span>
+                </div>
+                <div class="message-body">
+                    <div class="message-text">@((MarkupString)message.TextHtml)</div>
+                    @if (!string.IsNullOrWhiteSpace(message.ImageBase64))
+                    {
+                        <img src="@($"data:image/png;base64,{message.ImageBase64}")" class="message-image" />
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>

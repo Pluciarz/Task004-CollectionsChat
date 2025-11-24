@@ -1,0 +1,14 @@
+@page "/chat"
+@using CollectionsChat.Client.Components
+<PageTitle>Czat</PageTitle>
+
+<h3>Pokój czatu</h3>
+<div class="row g-3">
+    <div class="col-lg-8">
+        <Chat />
+    </div>
+    <div class="col-lg-4 d-flex flex-column gap-3">
+        <ActiveUsers />
+        <LogsDisplay />
+    </div>
+</div>

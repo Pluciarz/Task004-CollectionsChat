@@ -1,0 +1,37 @@
+﻿@page "/weather"
+
+<PageTitle>Pogoda</PageTitle>
+
+<h1>Pogoda</h1>
+
+<p>Przykład pobierania danych z serwera.</p>
+
+@if (forecasts == null)
+{
+    <p><em>Wczytywanie...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Temp. (C)</th>
+                <th>Temp. (F)</th>
+                <th>Opis</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var forecast in forecasts)
+            {
+                <tr>
+                    <td>@forecast.Date.ToShortDateString()</td>
+                    <td>@forecast.TemperatureC</td>
+                    <td>@forecast.TemperatureF</td>
+                    <td>@forecast.Summary</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

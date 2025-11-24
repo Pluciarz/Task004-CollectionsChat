@@ -1,0 +1,29 @@
+.log-window {
+    height: 220px;
+    background: #1e1e1e;
+    color: #f0f0f0;
+    font-family: monospace;
+    overflow-y: auto;
+    padding: 0.5rem;
+    border-radius: 6px;
+}
+
+.log-entry[data-severity="danger"] {
+    color: #ff9a9a;
+}
+
+.log-entry[data-severity="success"] {
+    color: #9de49d;
+}
+
+.log-entry[data-severity="success"] {
+    color: #2c9f45;
+}
+
+.log-entry[data-severity="info"] {
+    color: #2980b9;
+}
+
+.log-entry[data-severity="danger"] {
+    color: #c0392b;
+}

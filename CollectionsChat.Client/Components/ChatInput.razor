@@ -1,0 +1,16 @@
+<div class="editor-panel">
+    <div class="editor-toolbar">
+        <button class="btn btn-light btn-sm" type="button" @onclick='() => ExecuteCommand("bold")'><strong>B</strong></button>
+        <button class="btn btn-light btn-sm" type="button" @onclick='() => ExecuteCommand("italic")'><em>I</em></button>
+        <button class="btn btn-light btn-sm" type="button" @onclick='() => ExecuteCommand("underline")'><u>U</u></button>
+    </div>
+    <div class="editor" contenteditable="true" @ref="editorRef"></div>
+    <div class="d-flex align-items-center gap-2 mt-2">
+        <InputFile OnChange="OnImageSelected" accept="image/*" />
+        @if (!string.IsNullOrEmpty(currentImageBase64))
+        {
+            <span class="text-success">Obraz został dodany.</span>
+        }
+        <button class="btn btn-primary ms-auto" @onclick="SendMessageAsync">Wyślij</button>
+    </div>
+</div>
