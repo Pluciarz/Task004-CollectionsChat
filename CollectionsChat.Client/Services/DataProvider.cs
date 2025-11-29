@@ -12,9 +12,9 @@ namespace CollectionsChat.Client.Services
     /// </summary>
     public class DataProvider
     {
-        //todo: Wpisz tutaj otrzymane dane logowania
-        private const string USERNAME = "";
-        private const string PASSWORD = "";
+        // Wpisane dane logowania
+        private const string USERNAME = "adamd";
+        private const string PASSWORD = "Adb21457";
 
         private readonly JwtAuthenticationStateProvider _authProvider;
         private readonly HttpClient _httpClient;
@@ -26,47 +26,59 @@ namespace CollectionsChat.Client.Services
         {
             _authProvider = authProvider;
             _httpClient = httpClient;
+            // inicjalizacje kolekcji
+            Messages = (ISmartLinkedList<ChatMessage>)new SmartLinkedList<ChatMessage>();
+            ActiveUsers = (ISmartLinkedList<ChatUser>)new SmartLinkedList<ChatUser>();
+            Logs = (ISmartCircularCollection<SystemLog>)new SmartCircularCollection<SystemLog>(10);
         }
 
         #region Metody do uzupełnienia - to jest Twoje zadanie :)
 
-        //todo: Stwórz klasy dla poniższych interfejsów kolekcji oraz wykorzystaj je tutaj.
-        public ISmartLinkedList<ChatMessage> Messages { get; } // = new SmartLinkedList<ChatMessage>();
-        public ISmartLinkedList<ChatUser> ActiveUsers { get; } // = new SmartLinkedList<ChatUser>();
-        public ISmartCircularCollection<SystemLog> Logs { get; } // = new SmartCircularCollection<SystemLog>(10);
+        public ISmartLinkedList<ChatMessage> Messages { get; }
+        public ISmartLinkedList<ChatUser> ActiveUsers { get; }
+        public ISmartCircularCollection<SystemLog> Logs { get; }
 
-        //todo: Wywołuj odpowiednie zdarzenia po zaistnieniu opisanych zmian
         public event Action? MessagesChanged; // <-- kiedy zmienią się wiadomości
         public event Action? ActiveUsersChanged; // <-- kiedy zmienią się aktywni użytkownicy
         public event Action? LogsChanged; // <-- kiedy dodana zostanie nowa pozycja do logów
 
         public async Task LoadHistoryAsync(IChatGateway gateway)
         {
-            //Ta metoda jest w zasadzie gotowa - nic nie musisz zmieniać. Jest tutaj tylko dla kontekstu.
-            var history = await gateway.GetHistoryAsync(); // <-- To jest operacja asynchroniczna, nie przejmuj się na razie tym 'await'
+            var history = await gateway.GetHistoryAsync();
             ReplaceMessages(history);
         }
 
         public void ReplaceMessages(IEnumerable<ChatMessage> messages)
         {
-            //todo: Zaimplementuj tę metodę tak, aby zastąpić wszystkie wiadomości nowymi i wywołać odpowiednie zdarzenie.
+            Messages.Clear();
+            foreach (var m in messages)
+            {
+                Messages.AddLast(m);
+            }
+            MessagesChanged?.Invoke();
         }
 
         public void HandleMessageReceived(ChatMessage message)
         {
-            //todo: Dodaj wiadomość do odpowiedniej kolekcji i wywołaj adekwatne zdarzenie.
+            Messages.AddLast(message);
+            MessagesChanged?.Invoke();
         }
 
         public void HandleActiveUsersChanged(IEnumerable<ChatUser> users)
         {
-            //todo: Zastąp użytkowników w odpowiedniej kolekcji (wszystkich) i wywołaj odpowiadające temu zdarzenie.
+            ActiveUsers.Clear();
+            foreach (var u in users)
+            {
+                ActiveUsers.AddLast(u);
+            }
+            ActiveUsersChanged?.Invoke();
         }
 
         public void HandleSystemLog(string log, Severity severity = Severity.Info)
         {
             var systemLog = new SystemLog(DateTime.Now, log, severity);
-
-            //todo: Dodaj log do odpowiedniej kolekcji i wywołaj adekwatne zdarzenie.
+            Logs.Add(systemLog);
+            LogsChanged?.Invoke();
         }
 
         #endregion
